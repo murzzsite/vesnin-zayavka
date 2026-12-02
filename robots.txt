@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zayavka.vesninbase.ru/sitemap.xml
