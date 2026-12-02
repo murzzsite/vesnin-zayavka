@@ -63,10 +63,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/HHQG4S2XKG'
     });
     tl.to({}, { duration: .6 });
     let last = -2;
-    ScrollTrigger.create({
-      trigger: day, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3.4),
-      pin: '.day__pin', scrub: .6, animation: tl, invalidateOnRefresh: true,
-      onUpdate: () => {
+    const nb = t => t.replace(/(\d) (\d)/g, '$1 $2').replace(/ ₽/g, ' ₽');
+    tl.eventCallback('onUpdate', () => {
         const t = tl.time();
         let freed = 0;
         moving.forEach((b, i) => { freed += Math.min(1, Math.max(0, t - i)) * +b.dataset.min; });
@@ -74,9 +72,12 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/HHQG4S2XKG'
         const idx = Math.min(moving.length, Math.floor(t + .5));
         if (idx !== last) {
           last = idx;
-          now.textContent = idx === 0 ? 'Пример дня, время условное.' : idx >= moving.length ? finalText : 'Забирает: ' + moving[idx - 1].dataset.sol;
+          now.textContent = idx === 0 ? 'Пример дня, время условное.' : idx >= moving.length ? finalText : nb('Забирает: ' + moving[idx - 1].dataset.sol);
         }
-      }
+    });
+    ScrollTrigger.create({
+      trigger: day, start: 'top top', end: () => '+=' + Math.round(innerHeight * 2.6),
+      pin: '.day__pin', scrub: .6, animation: tl, invalidateOnRefresh: true
     });
   } else if (day) {
     day.classList.add('is-done'); setFreed(total); now.textContent = finalText;

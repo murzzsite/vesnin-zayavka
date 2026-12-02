@@ -72,7 +72,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* day scene */
 .day{background:var(--paper)}
-.day__pin{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(40px,6vh,80px) 0}
+.day__pin{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:88px 0 clamp(24px,4vh,56px)}
 .day__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
 .day__lead{margin-top:20px;max-width:38ch;color:var(--muted)}
 .day__count{margin-top:36px;display:flex;flex-direction:column;gap:4px}
@@ -175,12 +175,14 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 /* founder */
 .founder{padding:var(--sec) 0}
 .founder__q{margin:0;max-width:980px}
-.founder__q p{font-family:var(--font-display);font-weight:500;font-size:clamp(22px,2.5vw,34px);line-height:1.3;letter-spacing:-.02em}
+.founder__q p{font-family:var(--font-display);font-weight:500;font-size:clamp(19px,1.9vw,27px);line-height:1.3;letter-spacing:-.02em}
 .founder__q footer{margin-top:24px;color:var(--muted);font-size:17px}
 
 /* faq */
 .faq{padding:0 0 var(--sec)}
 .faq__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
+.faq__side p{margin-top:20px;color:var(--muted);max-width:34ch}
+.faq__side a{color:var(--accent);font-weight:600}
 .faq__list{display:flex;flex-direction:column;gap:8px}
 .faq__item{background:var(--paper);border-radius:16px}
 .faq__item summary{list-style:none;cursor:pointer;padding:22px 56px 22px 24px;font-weight:600;font-size:18px;position:relative}
@@ -238,8 +240,9 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .day__count{margin-top:12px;flex-direction:row;align-items:baseline;gap:12px;flex-wrap:wrap}
   .day__num{font-size:36px}
   .day__now{margin-top:8px;min-height:2.6em;font-size:16px}
-  .day__pin{padding:16px 0}
-  .board{--h:min(58svh,520px);padding:12px 10px 12px 4px}
+  .day__pin{padding:80px 0 12px;align-items:flex-start}
+  .day .h2{font-size:24px}
+  .board{--h:min(54svh,480px);padding:10px 10px 10px 4px}
   .case,.calc__grid,.sol__top,.faq__grid,.contact__grid,.pay{grid-template-columns:1fr}
   .case{gap:12px}
   .how__list{grid-template-columns:1fr 1fr;row-gap:40px}
@@ -253,8 +256,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
   .hero__act .btn{flex:1 1 100%}
   .board__head{grid-template-columns:40px 1fr 1fr;font-size:13px}
   .board__body{grid-template-columns:40px 1fr}
-  .board__hours span{font-size:10px;right:6px}
-  .blk{font-size:11px;line-height:1.1}
+  .board__hours span{font-size:11px;right:6px}
+  .blk{font-size:12px;line-height:1.05}
   .blk span{padding:0 6px}
   .calc__res{grid-template-columns:1fr}
   .calc__res p{flex-direction:row;align-items:baseline;justify-content:space-between;gap:12px}
