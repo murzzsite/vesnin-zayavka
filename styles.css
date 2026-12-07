@@ -206,6 +206,8 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .agree input{width:20px;height:20px;flex-shrink:0;margin:1px 0 0;accent-color:var(--accent)}
 .agree a{color:var(--ink)}
 .agree.is-err{color:#b3261e}
+.form__policy{font-size:14px;color:var(--muted);text-align:center}
+.form__policy a{text-decoration:underline}
 .form__msg{font-size:15px;min-height:1.4em}
 .form__msg.ok{color:var(--accent);font-weight:600}
 .form__msg.err{color:#b3261e}

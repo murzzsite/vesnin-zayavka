@@ -1,4 +1,4 @@
-const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/HHQG4S2XKG';
+const LEAD_ENDPOINT = 'https://leads.vesninbase.ru/api/v1/leads';
 
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
@@ -165,30 +165,40 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/HHQG4S2XKG'
     if (hasGsap) ScrollTrigger.refresh();
   }));
 
-  /* lead form -> worker */
+  /* lead form -> client API */
   const form = $('#leadForm'), msg = $('#formMsg');
+  const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
+  let pending = null; // неподтверждённая заявка: повтор тех же данных идёт с тем же request_id
+  let sending = false;
   form && form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     const btn = $('button[type="submit"]', form);
-    const fd = new FormData(form); const payload = {};
-    fd.forEach((v, k) => { payload[k] = typeof v === 'string' ? v.trim() : v; });
-    if (payload._gotcha) return;
+    const fd = new FormData(form);
+    const val = k => String(fd.get(k) || '').trim();
+    if (val('_gotcha')) return;
+    const data = { name: val('name'), contact: val('contact') };
+    if (val('topic')) data.topic = val('topic');
+    if (val('message')) data.message = val('message');
     $$('.is-err', form).forEach(x => x.classList.remove('is-err'));
     msg.className = 'form__msg'; msg.textContent = '';
     const errs = [];
-    if (!payload.name) { form.name.classList.add('is-err'); errs.push('имя'); }
-    if (!payload.contact || payload.contact.length < 4) { form.contact.classList.add('is-err'); errs.push('Telegram или телефон'); }
-    if (!form.consent.checked) { form.consent.closest('.agree').classList.add('is-err'); errs.push('согласие на обработку данных'); }
+    if (!data.name) { form.elements.name.classList.add('is-err'); errs.push('имя'); }
+    if (data.contact.length < 4) { form.elements.contact.classList.add('is-err'); errs.push('Telegram или телефон'); }
+    if (!form.elements.consent.checked) { form.elements.consent.closest('.agree').classList.add('is-err'); errs.push('согласие на обработку данных'); }
     if (errs.length) { msg.classList.add('err'); msg.textContent = 'Заполните: ' + errs.join(', ') + '.'; return; }
-    payload.consent = 'да';
-    const orig = btn.textContent; btn.disabled = true; btn.textContent = 'Отправляем...';
+    const key = JSON.stringify(data);
+    if (!pending || pending.key !== key) pending = { key, id: uuid() };
+    const payload = { request_id: pending.id, ...data, consent: true, consent_version: 'web-1.0' };
+    const orig = btn.textContent; sending = true; btn.disabled = true; btn.textContent = 'Отправляем...';
     try {
       const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      if (resp.status !== 200 && resp.status !== 201) throw new Error('HTTP ' + resp.status);
+      pending = null;
       form.reset(); msg.classList.add('ok'); msg.textContent = 'Заявка отправлена. Мы свяжемся с вами, чтобы договориться о разборе.';
     } catch (err) {
-      msg.classList.add('err'); msg.innerHTML = 'Не удалось отправить. Попробуйте ещё раз или напишите в <a href="https://t.me/vesnin_base" target="_blank" rel="noopener">Telegram @vesnin_base</a>.';
-    } finally { btn.disabled = false; btn.textContent = orig; }
+      msg.classList.add('err'); msg.innerHTML = 'Не удалось отправить. Попробуйте ещё раз или напишите в <a href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Telegram Тоне @ttonechkaa</a>.';
+    } finally { sending = false; btn.disabled = false; btn.textContent = orig; }
   });
 
   if (hasGsap) addEventListener('load', () => ScrollTrigger.refresh());

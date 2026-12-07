@@ -26,14 +26,14 @@
  "description": "Агентство по разработке автоматизаций и внедрению ИИ в бизнес",
  "founder": {"@type": "Person", "name": "Никита Веснин"},
  "areaServed": "RU",
- "sameAs": ["https://agency.vesninbase.ru", "https://portfolio.vesninbase.ru", "https://t.me/vesnin_base"]
+ "sameAs": ["https://agency.vesninbase.ru", "https://portfolio.vesninbase.ru"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..700&family=Onest:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -62,7 +62,7 @@
       <p class="hero__sub">Vesnin Base внедряет автоматизации и ИИ в продажи и операционку B2B-бизнеса. Звонки, лиды, КП, задачи после встреч и отчёты руководителю делаются сами, а команда занята клиентами.</p>
       <div class="hero__act">
         <a class="btn btn--accent" href="#contact" data-magnetic>Оставить заявку</a>
-        <a class="btn btn--ghost" href="https://t.me/vesnin_base" target="_blank" rel="noopener">Написать в Telegram</a>
+        <a class="btn btn--ghost" href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Написать в Telegram</a>
       </div>
     </div>
     <p class="hero__note">Под ключ, по всей России, удалённо. Разработка от 50&nbsp;000&nbsp;₽.</p>
@@ -143,6 +143,10 @@
       <li class="case">
         <p class="case__num"><span data-count="111">111</span></p>
         <div class="case__txt"><h3>публикаций без редактора</h3><p>Медиа-канал 5 месяцев выпускает контент сам: материалы собираются, оформляются и выходят без участия команды.</p></div>
+      </li>
+      <li class="case">
+        <p class="case__num"><span data-count="2500">2500</span>+</p>
+        <div class="case__txt"><h3>звонков и переписок в месяц под анализом</h3><p>Ежемесячно анализируется более 2,5&nbsp;тыс. звонков и переписок менеджеров по продажам, и выдаётся анализ по каждому лиду.</p></div>
       </li>
     </ol>
   </div>
@@ -236,7 +240,7 @@
 
 <section class="faq" id="faq" aria-labelledby="faq-h">
   <div class="wrap faq__grid">
-    <div class="faq__side"><h2 id="faq-h" class="h2">Что обычно спрашивают</h2><p>Не нашли свой вопрос? Напишите в <a href="https://t.me/vesnin_base" target="_blank" rel="noopener">Telegram @vesnin_base</a>, ответим и подскажем, с чего начать.</p></div>
+    <div class="faq__side"><h2 id="faq-h" class="h2">Что обычно спрашивают</h2><p>Не нашли свой вопрос? Напишите в <a href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Telegram Тоне @ttonechkaa</a>, ответим и подскажем, с чего начать.</p></div>
     <div class="faq__list">
       <details class="faq__item"><summary>У нас нет айтишников, справимся?</summary><p>Да. Всё настраиваем мы, а вы пользуетесь привычными инструментами: Telegram, таблицами, трекером, CRM. Отдельный IT-отдел не нужен.</p></details>
       <details class="faq__item"><summary>Что именно можно автоматизировать у нас?</summary><p>Чаще всего то, что повторяется каждый день: разбор звонков, ответы клиентам, задачи после встреч, КП, договоры, отчёты и таблицы. На бесплатном разборе покажем, что из вашей рутины снимается первым.</p></details>
@@ -253,9 +257,9 @@
     <div class="contact__txt">
       <h2 id="c-h" class="h2">Заявка на разбор</h2>
       <p>Расскажите, что съедает время команды. Мы свяжемся с вами, чтобы договориться о бесплатном разборе. Найдём, где бизнес теряет деньги и время, и что из этого снимает автоматизация.</p>
-      <p class="contact__tg">Удобнее сразу написать? <a href="https://t.me/vesnin_base" target="_blank" rel="noopener">Telegram @vesnin_base</a></p>
+      <p class="contact__tg">Удобнее сразу написать? <a href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Telegram Тоне @ttonechkaa</a></p>
     </div>
-    <form class="form" id="leadForm" novalidate>
+    <form class="form" id="leadForm" method="post" onsubmit="return false" novalidate>
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <label class="fld"><span>Как к вам обращаться</span><input type="text" name="name" autocomplete="name" required maxlength="80"></label>
       <label class="fld"><span>Telegram или телефон</span><input type="text" name="contact" autocomplete="tel" required maxlength="80" placeholder="@ник или +7"></label>
@@ -272,8 +276,9 @@
           <option>Пока не знаю, нужен разбор</option>
         </select></label>
       <label class="fld"><span>Пара слов о бизнесе (необязательно)</span><textarea name="message" rows="3" maxlength="1000"></textarea></label>
-      <label class="agree"><input type="checkbox" name="consent" value="yes" required><span>Согласие на обработку персональных данных (имя и контакт) для ответа на заявку, на условиях <a href="privacy.html" target="_blank" rel="noopener">политики конфиденциальности</a>.</span></label>
+      <label class="agree"><input type="checkbox" name="consent" required><span>Даю <a href="https://www.vesninbase.ru/personal-data-consent/website/v1/" target="_blank" rel="noopener">согласие на обработку персональных данных</a> для ответа на заявку</span></label>
       <button class="btn btn--accent btn--wide" type="submit" data-magnetic="0.2">Отправить заявку</button>
+      <p class="form__policy"><a href="https://www.vesninbase.ru/privacy/website/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
       <p class="form__msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -289,15 +294,15 @@
       <nav class="foot__links" aria-label="Ссылки">
         <a href="https://agency.vesninbase.ru" target="_blank" rel="noopener">Сайт агентства</a>
         <a href="https://portfolio.vesninbase.ru" target="_blank" rel="noopener">Портфолио решений</a>
-        <a href="https://t.me/vesnin_base" target="_blank" rel="noopener">Telegram</a>
-        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://www.vesninbase.ru/privacy/website/" target="_blank" rel="noopener">Политика конфиденциальности</a>
       </nav>
     </div>
     <p class="foot__c">© <span id="year">2026</span> Vesnin Base</p>
   </div>
 </footer>
 
-<a class="fab" href="https://t.me/vesnin_base" target="_blank" rel="noopener" aria-label="Написать в Telegram">
+<a class="fab" href="https://t.me/ttonechkaa" target="_blank" rel="noopener" aria-label="Написать в Telegram">
   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21.4 4.3 2.9 11.4c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.5c.3-1.3-.5-1.9-1.4-1.6ZM9.1 14.1l9-5.7c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.1-1.8-4.3Z"/></svg>
 </a>
 
@@ -305,6 +310,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
 <script src="motion.js" defer></script>
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>
