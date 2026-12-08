@@ -165,6 +165,11 @@ const LEAD_ENDPOINT = 'https://leads.vesninbase.ru/api/v1/leads';
     if (hasGsap) ScrollTrigger.refresh();
   }));
 
+  /* метка канала: ?from=... (или utm_source) уходит в бота как ?start= */
+  const qs = new URLSearchParams(location.search);
+  const from = (qs.get('from') || qs.get('utm_source') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64);
+  if (from) $$('a[data-bot]').forEach(a => { a.href = 'https://t.me/agent_systembot?start=' + from; });
+
   /* lead form -> client API */
   const form = $('#leadForm'), msg = $('#formMsg');
   const uuid = () => crypto.randomUUID ? crypto.randomUUID() : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16));
@@ -197,7 +202,7 @@ const LEAD_ENDPOINT = 'https://leads.vesninbase.ru/api/v1/leads';
       pending = null;
       form.reset(); msg.classList.add('ok'); msg.textContent = 'Заявка отправлена. Мы свяжемся с вами, чтобы договориться о разборе.';
     } catch (err) {
-      msg.classList.add('err'); msg.innerHTML = 'Не удалось отправить. Попробуйте ещё раз или напишите в <a href="https://t.me/ttonechkaa" target="_blank" rel="noopener">Telegram Тоне @ttonechkaa</a>.';
+      msg.classList.add('err'); msg.innerHTML = 'Не удалось отправить. Попробуйте ещё раз или <a href="https://t.me/ttonechkaa?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D0%B7%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D1%8C%2C%20%D1%87%D1%82%D0%BE%20%D0%B2%20%D0%BC%D0%BE%D1%91%D0%BC%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B5%20%D0%BC%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C." target="_blank" rel="noopener">напишите нам в Telegram</a>.';
     } finally { sending = false; btn.disabled = false; btn.textContent = orig; }
   });
 

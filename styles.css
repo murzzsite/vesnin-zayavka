@@ -196,6 +196,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 .contact__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
 .contact__txt p{margin-top:20px;color:var(--muted);max-width:42ch}
 .contact__tg a{color:var(--accent);font-weight:600}
+.contact__bot{margin-top:16px}
 .form{display:flex;flex-direction:column;gap:16px;background:var(--ground);border-radius:24px;padding:clamp(22px,3vw,40px)}
 .fld{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
 .fld input,.fld select,.fld textarea{font:400 17px/1.4 var(--font-text);color:var(--ink);background:var(--paper);border:2px solid transparent;border-radius:12px;padding:14px 16px;width:100%;transition:border-color .2s}
