@@ -194,7 +194,8 @@ const LEAD_ENDPOINT = 'https://leads.vesninbase.ru/api/v1/leads';
     if (errs.length) { msg.classList.add('err'); msg.textContent = 'Заполните: ' + errs.join(', ') + '.'; return; }
     const key = JSON.stringify(data);
     if (!pending || pending.key !== key) pending = { key, id: uuid() };
-    const payload = { request_id: pending.id, ...data, consent: true, consent_version: 'web-1.0' };
+    const payload = { request_id: pending.id, ...data, consent: true, consent_version: 'web-1.1' };
+    if (from) payload.source = from;
     const orig = btn.textContent; sending = true; btn.disabled = true; btn.textContent = 'Отправляем...';
     try {
       const resp = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
