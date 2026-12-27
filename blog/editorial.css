@@ -1,0 +1,14 @@
+
+:root{--ink:#17233b;--green:#0d7155;--paper:#fbfcfe;--sub:#43526a;--line:#d5dfe6;--panel:#edf6f1;--white:#fff;--body:"Onest",Arial,sans-serif;--display:"Unbounded","Onest",sans-serif}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;color:var(--ink);background:var(--paper);font:400 18px/1.65 var(--body)}
+.frame{width:min(calc(100% - 40px),920px);margin-inline:auto}.skip{position:absolute;top:-100px;left:20px}.skip:focus{top:0}
+header,footer{border-block-end:1px solid var(--line);font-size:.875rem}header .frame,footer .frame,nav,.brand{display:flex;align-items:center;gap:clamp(.65rem,3vw,2rem);flex-wrap:wrap}
+header .frame,footer .frame{justify-content:space-between;padding-block:16px}.brand{gap:.65rem;color:var(--ink);font-weight:700;text-decoration:none}
+main{padding-block:clamp(2.2rem,7vw,5.5rem)}h1,h2{font-family:var(--display);line-height:1.26;font-weight:600;overflow-wrap:break-word;text-wrap:balance}
+h1{font-size:clamp(1.65rem,5vw,3.55rem);letter-spacing:-.04em;margin:.3em 0 .45em}h2{font-size:clamp(1.15rem,2.4vw,1.56rem);letter-spacing:-.025em;margin:2.25em 0 .55em}
+p{max-width:68ch;margin:.55em 0 1em}.lead{font-size:clamp(1.13rem,2.4vw,1.38rem);line-height:1.5;color:var(--sub);margin-block-end:2.6rem}
+a{color:var(--green);text-underline-offset:.18em}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}.back{font-size:.875rem}
+aside{margin-top:3rem;padding:clamp(18px,4vw,32px);background:var(--panel)}aside h2{margin-top:0}.action{display:inline-block;padding:.6em 1em;background:var(--green);color:var(--white);text-decoration:none;font-weight:700}
+.articles{margin:1rem 0 2rem;padding:0;list-style:none;border-top:1px solid var(--line)}.articles li{border-bottom:1px solid var(--line);padding-block:1.3rem}.articles a{font-size:1.2rem;font-weight:700}.articles p{margin-block-end:0;color:var(--sub)}
+footer{border-block:1px solid var(--line) 0}
+@media(max-width:440px){header .frame,footer .frame{align-items:flex-start;flex-direction:column}.frame{width:calc(100% - 34px)}}
